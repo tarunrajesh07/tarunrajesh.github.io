@@ -23,7 +23,14 @@
         <div>
           <p class="kicker"><strong>Tarun</strong> <span class="muted">is building</span> <a class="curbside" href="https://curbside.cc" target="_blank" rel="noopener">Curbside</a>.</p>
           <hr />
-          <p class="typing-line" id="typing-line"><span id="typing-text"></span><span class="cursor" id="cursor">&nbsp;</span></p>
+          <p class="build-lead">i like building</p>
+          <ul class="build-list">
+            <li>circuits</li>
+            <li>apps</li>
+            <li>crazy big lego towers</li>
+            <li>gardens</li>
+            <li>stuff...</li>
+          </ul>
         </div>
         <a class="cta" href="mailto:tarunrajesh.1130@gmail.com">Get in touch →</a>
       </div>
@@ -154,74 +161,6 @@
   <div class="footer">Tarun Rajesh</div>
 
   <script>
-    const phrases = [
-      "i build circuits",
-      "i build apps",
-      "i build crazy big lego towers",
-      "i build gardens",
-      "i build stuff...",
-    ];
-    const finalPhrase = "i like building";
-
-    const textEl = document.getElementById("typing-text");
-    const cursorEl = document.getElementById("cursor");
-
-    const TYPE_SPEED = 55;
-    const DELETE_SPEED = 30;
-    const HOLD_FULL = 1100;
-    const HOLD_EMPTY = 350;
-
-    let phraseIndex = 0;
-
-    function type(text, i, speed, done) {
-      if (i <= text.length) {
-        textEl.textContent = text.slice(0, i);
-        setTimeout(() => type(text, i + 1, speed, done), speed);
-      } else {
-        done();
-      }
-    }
-
-    function erase(text, i, speed, done) {
-      if (i >= 0) {
-        textEl.textContent = text.slice(0, i);
-        setTimeout(() => erase(text, i - 1, speed, done), speed);
-      } else {
-        done();
-      }
-    }
-
-    function settle() {
-      type(finalPhrase, 0, TYPE_SPEED, () => {
-        cursorEl.style.animation = "blink 0.9s steps(1) infinite";
-      });
-    }
-
-    let loops = 0;
-    const MAX_LOOPS = 2;
-
-    function run() {
-      const phrase = phrases[phraseIndex];
-      type(phrase, 0, TYPE_SPEED, () => {
-        setTimeout(() => {
-          erase(phrase, phrase.length, DELETE_SPEED, () => {
-            phraseIndex++;
-            if (phraseIndex >= phrases.length) {
-              phraseIndex = 0;
-              loops++;
-            }
-            if (loops >= MAX_LOOPS) {
-              setTimeout(settle, HOLD_EMPTY);
-            } else {
-              setTimeout(run, HOLD_EMPTY);
-            }
-          });
-        }, HOLD_FULL);
-      });
-    }
-
-    run();
-
     function initCarousel(el) {
       const slides = Array.from(el.querySelectorAll(".slide"));
       const dotsWrap = el.querySelector(".carousel-dots");
