@@ -84,10 +84,9 @@ main {
 .life-grid {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  grid-template-rows: repeat(2, 210px);
+  grid-template-rows: 210px;
   grid-template-areas:
-    "loc  read watch moments moments moments"
-    "places places places moments moments moments";
+    "loc loc read read watch watch";
   gap: 14px;
   padding: 4px 32px 14px;
 }
@@ -569,11 +568,11 @@ a.sq-card:hover .sq-cta {
   .life-grid {
     grid-template-columns: repeat(2, 1fr);
     grid-template-rows: auto;
+    grid-template-columns: 1fr;
     grid-template-areas:
-      "loc read"
-      "watch watch"
-      "moments moments"
-      "places places";
+      "loc"
+      "read"
+      "watch";
     padding: 0 20px 14px;
   }
 
@@ -593,6 +592,11 @@ a.sq-card:hover .sq-cta {
 
   .section-label {
     margin: 18px 20px 10px;
+  }
+
+  .life-grid .sq-card {
+    aspect-ratio: auto;
+    height: 170px;
   }
 
   .area-resume.sq-card {

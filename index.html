@@ -223,29 +223,6 @@
         </div>
       </div>
 
-      <div class="area-moments carousel" id="carousel-moments">
-        <div class="slide active" style="background-color:#dfe3e8; background-image:url('photos/car-selfie.jpg');"></div>
-        <div class="slide" style="background-color:#dfe3e8; background-image:url('photos/hackathon.jpg');"></div>
-        <div class="slide" style="background-color:#dfe3e8; background-image:url('photos/graduation.jpg');"></div>
-        <div class="slide" style="background-color:#dfe3e8; background-image:url('photos/night-football.jpg');"></div>
-        <div class="slide" style="background-color:#dfe3e8; background-image:url('photos/night-portrait.jpg');"></div>
-        <span class="carousel-caption">Moments</span>
-        <button class="carousel-arrow prev" aria-label="previous slide">‹</button>
-        <button class="carousel-arrow next" aria-label="next slide">›</button>
-        <div class="carousel-dots"></div>
-      </div>
-
-      <div class="area-places carousel" id="carousel-places">
-        <div class="slide active" style="background-color:#dfe3e8; background-image:url('photos/hawaii-sunset.jpg');"></div>
-        <div class="slide" style="background-color:#dfe3e8; background-image:url('photos/waterfall.jpg');"></div>
-        <div class="slide" style="background-color:#dfe3e8; background-image:url('photos/lands-end.jpg');"></div>
-        <div class="slide" style="background-color:#dfe3e8; background-image:url('photos/sunset-hills.jpg');"></div>
-        <span class="carousel-caption">Places</span>
-        <button class="carousel-arrow prev" aria-label="previous slide">‹</button>
-        <button class="carousel-arrow next" aria-label="next slide">›</button>
-        <div class="carousel-dots"></div>
-      </div>
-
     </div>
   </main>
 
@@ -257,47 +234,6 @@
     <a href="https://github.com/tarunrajesh07" target="_blank" rel="noopener">GitHub</a>
   </footer>
 
-  <script>
-    function initCarousel(el) {
-      const slides = Array.from(el.querySelectorAll(".slide"));
-      const dotsWrap = el.querySelector(".carousel-dots");
-      const prevBtn = el.querySelector(".carousel-arrow.prev");
-      const nextBtn = el.querySelector(".carousel-arrow.next");
-      let index = 0;
-      let timer;
-
-      slides.forEach((_, i) => {
-        const dot = document.createElement("button");
-        if (i === 0) dot.classList.add("active");
-        dot.addEventListener("click", () => go(i));
-        dotsWrap.appendChild(dot);
-      });
-      const dots = Array.from(dotsWrap.children);
-
-      function go(i) {
-        slides[index].classList.remove("active");
-        dots[index].classList.remove("active");
-        index = (i + slides.length) % slides.length;
-        slides[index].classList.add("active");
-        dots[index].classList.add("active");
-      }
-
-      function next() { go(index + 1); }
-      function prev() { go(index - 1); }
-
-      prevBtn.addEventListener("click", () => { prev(); restart(); });
-      nextBtn.addEventListener("click", () => { next(); restart(); });
-
-      function restart() {
-        clearInterval(timer);
-        timer = setInterval(next, 4000);
-      }
-
-      restart();
-    }
-
-    document.querySelectorAll(".carousel").forEach(initCarousel);
-  </script>
 
 </body>
 </html>
