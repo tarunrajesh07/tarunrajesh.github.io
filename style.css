@@ -10,9 +10,6 @@
   box-sizing: border-box;
 }
 
-html, body {
-  height: 100%;
-}
 
 body {
   margin: 0;
@@ -28,13 +25,6 @@ a {
   color: inherit;
 }
 
-/* Fit-to-viewport on desktop; free scroll on smaller screens */
-@media (min-width: 901px) {
-  body {
-    height: 100vh;
-    overflow-y: auto;
-  }
-}
 
 /* ---------- Header ---------- */
 
@@ -83,20 +73,110 @@ main {
   min-height: 0;
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  grid-template-rows: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 200px);
   grid-template-areas:
-    "hero hero hero x    li      gh"
-    "hero hero hero cb   cb      resume"
+    "hero hero hero x  li resume"
+    "hero hero hero cb cb cb";
+  gap: 14px;
+  padding: 4px 32px 14px;
+}
+
+.life-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(2, 210px);
+  grid-template-areas:
     "loc  read watch moments moments moments"
     "places places places moments moments moments";
   gap: 14px;
   padding: 4px 32px 14px;
 }
 
+/* ---------- Section labels ---------- */
+
+.section-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 22px 32px 10px;
+}
+
+/* ---------- Projects ---------- */
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 14px;
+  padding: 0 32px 14px;
+}
+
+.proj {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 190px;
+  min-width: 0;
+}
+
+.proj.span-2 { grid-column: span 2; }
+.proj.span-3 { grid-column: span 3; }
+
+.proj-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.proj-tag {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.proj-icon {
+  width: 26px;
+  height: 26px;
+  padding: 5px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.proj h3 {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0 0 6px;
+  line-height: 1.3;
+}
+
+.proj p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #55555a;
+  margin: 0;
+  max-width: 62ch;
+}
+
+.proj-date {
+  margin-top: auto;
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
 .area-hero    { grid-area: hero; }
 .area-x       { grid-area: x; }
 .area-li      { grid-area: li; }
-.area-gh      { grid-area: gh; }
 .area-cb      { grid-area: cb; }
 .area-resume  { grid-area: resume; }
 .area-loc     { grid-area: loc; }
@@ -442,9 +522,27 @@ a.sq-card:hover .sq-cta {
 
 .footer {
   flex: 0 0 auto;
-  text-align: center;
-  padding: 4px 0 8px;
-  font-size: 11px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 18px 20px 28px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.footer a {
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.footer a:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.footer .dot {
   color: #c4c4c8;
 }
 
@@ -462,14 +560,44 @@ a.sq-card:hover .sq-cta {
     grid-template-areas:
       "hero hero"
       "x li"
-      "gh resume"
-      "cb cb"
+      "resume resume"
+      "cb cb";
+    padding: 16px 20px 14px;
+    gap: 14px;
+  }
+
+  .life-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas:
       "loc read"
       "watch watch"
       "moments moments"
       "places places";
-    padding: 16px 20px 40px;
-    gap: 14px;
+    padding: 0 20px 14px;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+    padding: 0 20px 14px;
+  }
+
+  .proj.span-2,
+  .proj.span-3 {
+    grid-column: auto;
+  }
+
+  .proj {
+    min-height: 0;
+  }
+
+  .section-label {
+    margin: 18px 20px 10px;
+  }
+
+  .area-resume.sq-card {
+    aspect-ratio: auto;
+    min-height: 140px;
   }
 
   .panel {
